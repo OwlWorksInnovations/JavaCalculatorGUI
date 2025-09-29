@@ -12,7 +12,7 @@ public class App {
         label.setBackground(new Color(0, 0, 0));
         frame.add(label);
         
-        Button[] numberButtons = new Button[11];
+        Button[] numberButtons = new Button[12];
         int x = 30;
         int y = 120;
         int width = 60;
@@ -37,6 +37,9 @@ public class App {
         numberButtons[0] = new Button("0");
         numberButtons[0].setBounds(30 + width + 30, y, width, height);
         frame.add(numberButtons[0]);
+        numberButtons[11] = new Button("=");
+        numberButtons[11].setBounds(30 + width + 30 + width + 30, y, width, height);
+        frame.add(numberButtons[11]);
 
         frame.setSize(300, 480);
         frame.setLayout(null);
