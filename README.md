@@ -1,18 +1,24 @@
-## Getting Started
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+# CalculatorGUI
 
-## Folder Structure
+A simple calculator application built with Java AWT. Supports basic arithmetic operations (+, -, *, /) and a clear button.
 
-The workspace contains two folders by default, where:
+## Features
+- Graphical user interface using Java AWT
+- Buttons for digits 0-9
+- Operators: +, -, *, /
+- Clear (C) button to reset input
+- Evaluates simple two-operand expressions
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## How to Run
+1. Compile the source code:
+	```sh
+	javac -d bin src/App.java
+	```
+2. Run the application:
+	```sh
+	java -cp bin App
+	```
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Requirements
+- Java JDK 25

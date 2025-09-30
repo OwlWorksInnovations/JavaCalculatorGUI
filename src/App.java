@@ -8,37 +8,76 @@ public class App {
 
         Label label = new Label("Enter a sum");
         label.setAlignment(Label.CENTER);
-        label.setBounds(30, 40, 240, 60);
-        label.setBackground(new Color(0, 0, 0));
+        label.setBounds(30, 40, 240, 40);
+        label.setBackground(new Color(220, 220, 220));
         frame.add(label);
-        
-        Button[] numberButtons = new Button[11];
-        int x = 30;
-        int y = 120;
-        int width = 60;
-        int height = 60;
-        int steps = 0;
-        for (int i = 1; i <= 9; i++) {
-            numberButtons[i] = new Button(String.valueOf(i));
-            numberButtons[i].setBounds(x, y, width, height);
 
-            frame.add(numberButtons[i]);
+        TextField textField = new TextField();
+        textField.setBounds(30, 90, 240, 30);
+        frame.add(textField);
 
-            x += width + 30;
-            steps += 1;
-
-            if (steps >= 3) {
-                y += height + 30;
-                x = 30;
-                steps = 0;
+        String[] btnLabels = {
+            "7", "8", "9", "/",
+            "4", "5", "6", "*",
+            "1", "2", "3", "-",
+            "0", "+", "=", "C"
+        };
+        Button[] buttons = new Button[btnLabels.length];
+        int btnWidth = 60;
+        int btnHeight = 50;
+        int startX = 30;
+        int startY = 140;
+        int gap = 10;
+        for (int i = 0; i < btnLabels.length; i++) {
+            buttons[i] = new Button(btnLabels[i]);
+            int row = i / 4;
+            int col = i % 4;
+            int bx = startX + col * (btnWidth + gap);
+            int by = startY + row * (btnHeight + gap);
+            buttons[i].setBounds(bx, by, btnWidth, btnHeight);
+            frame.add(buttons[i]);
+        }
+        for (int i = 0; i < btnLabels.length; i++) {
+            String btnLabel = btnLabels[i];
+            if (btnLabel.matches("[0-9]")) {
+                buttons[i].addActionListener(e -> {
+                    textField.setText(textField.getText() + btnLabel);
+                });
+            } else if (btnLabel.equals("+")) {
+                buttons[i].addActionListener(e -> {
+                    textField.setText(textField.getText() + "+");
+                });
+            } else if (btnLabel.equals("-")) {
+                buttons[i].addActionListener(e -> {
+                    textField.setText(textField.getText() + "-");
+                });
+            } else if (btnLabel.equals("*")) {
+                buttons[i].addActionListener(e -> {
+                    textField.setText(textField.getText() + "*");
+                });
+            } else if (btnLabel.equals("/")) {
+                buttons[i].addActionListener(e -> {
+                    textField.setText(textField.getText() + "/");
+                });
+            } else if (btnLabel.equals("C")) {
+                buttons[i].addActionListener(e -> {
+                    textField.setText("");
+                });
+            } else if (btnLabel.equals("=")) {
+                buttons[i].addActionListener(e -> {
+                    String expr = textField.getText();
+                    try {
+                        expr = expr.replaceAll("[^0-9+\\-*/]", ""); // sanitize
+                        int result = eval(expr);
+                        textField.setText(String.valueOf(result));
+                    } catch (Exception ex) {
+                        textField.setText("Error");
+                    }
+                });
             }
         }
 
-        numberButtons[0] = new Button("0");
-        numberButtons[0].setBounds(30 + width + 30, y, width, height);
-        frame.add(numberButtons[0]);
-
-        frame.setSize(300, 480);
+        frame.setSize(320, 480);
         frame.setLayout(null);
         frame.setVisible(true);
 
@@ -49,4 +88,32 @@ public class App {
             }
         });
     }
+
+    public static int eval(String expr) {
+    expr = expr.replaceAll("\\s+", "");
+        if (expr.contains("+")) {
+            String[] parts = expr.split("\\+");
+            if (parts.length == 2) {
+                return Integer.parseInt(parts[0]) + Integer.parseInt(parts[1]);
+            }
+        } else if (expr.contains("-")) {
+            String[] parts = expr.split("-");
+            if (parts.length == 2) {
+                return Integer.parseInt(parts[0]) - Integer.parseInt(parts[1]);
+            }
+        } else if (expr.contains("*")) {
+            String[] parts = expr.split("\\*");
+            if (parts.length == 2) {
+                return Integer.parseInt(parts[0]) * Integer.parseInt(parts[1]);
+            }
+        } else if (expr.contains("/")) {
+            String[] parts = expr.split("/");
+            if (parts.length == 2) {
+                return Integer.parseInt(parts[0]) / Integer.parseInt(parts[1]);
+            }
+        }
+        throw new IllegalArgumentException("Invalid expression");
+    }
+
+// ...existing code...
 }
